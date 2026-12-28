@@ -150,3 +150,6 @@ Notable logged defects resolved:
   - **Apache Airflow scheduler:** Airflow is not officially supported on native Windows, so `dags/retention_pipeline_dag.py` is validated statically via AST/structural unit tests in `tests/test_airflow_dag.py` rather than executed in a live Airflow server. Run it inside Linux, WSL2, or Docker.
   - **Live Streamlit browser rendering:** App import/syntax was checked via pytest/compile; interactive UI testing should be done locally with `streamlit run dashboard/app.py`.
 - **Single-node warehouse:** DuckDB is ideal for fast local analytics and portfolios, but production banks with concurrent writers would swap the adapter target to Snowflake, BigQuery, or Databricks.
+
+## Part 2: real data
+See [real_data/README.md](real_data/README.md).

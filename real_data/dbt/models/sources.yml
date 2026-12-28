@@ -1,0 +1,18 @@
+version: 2
+sources:
+  - name: raw
+    tables: [{name: account}, {name: trans}, {name: loan}]
+models:
+  - name: stg_trans
+    columns:
+      - {name: trans_id, tests: [unique, not_null]}
+      - name: account_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_accounts'), field: account_id}}
+  - name: stg_accounts
+    columns:
+      - {name: account_id, tests: [unique, not_null]}
+  - name: account_snapshots
+    columns:
+      - {name: snapshot_id, tests: [unique, not_null]}

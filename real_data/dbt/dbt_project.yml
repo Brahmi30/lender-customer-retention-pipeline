@@ -1,0 +1,9 @@
+name: berka
+version: "1.0"
+profile: berka
+model-paths: [models]
+models:
+  berka:
+    +materialized: table
+vars:
+  cutoffs: ['1995-06-30','1995-12-31','1996-06-30','1996-12-31','1997-06-30','1997-12-31','1998-06-30']

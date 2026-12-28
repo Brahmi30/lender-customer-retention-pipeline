@@ -43,3 +43,10 @@ htmlcov/
 
 # Local env files
 .env
+
+real_data/data/
+real_data/dbt/target/
+real_data/dbt/logs/
+real_data/dbt/.user.yml
+real_data/logs/
+*.duckdb
