@@ -1,0 +1,5 @@
+method,churners_in_top10,precision_in_top10,avg_precision,roc_auc
+Random pick (expected),0.1,0.042,0.042,0.5
+Hand-written rules,0.44,0.186,0.16,0.719
+Logistic regression,0.429,0.181,0.205,0.803
+Random forest,0.473,0.2,0.253,0.855

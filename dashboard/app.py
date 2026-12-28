@@ -18,6 +18,7 @@ import sys
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import config
+from real_data_tab import render_real_data
 
 
 st.set_page_config(
@@ -65,8 +66,8 @@ def load_data():
 def main() -> None:
     st.title("Lender Customer Retention Dashboard")
     st.info(
-        "**Synthetic Data Notice:** All customer, account, and transaction records are "
-        "100% synthetic (fixed seed `42`) with intentionally built-in risk patterns "
+        "**Synthetic Data Notice:** Except for the *Real data* tab, all customer, account, "
+        "and transaction records are 100% synthetic (fixed seed `42`) with intentionally built-in risk patterns "
         "and data quality defects for portfolio demonstration. Results illustrate pipeline "
         "capabilities rather than real bank performance."
     )
@@ -134,8 +135,8 @@ def main() -> None:
     c4.metric("90d Fees (Crit/High)", f"${fees_at_risk:,.0f}")
     c5.metric("Avg Risk Score", f"{avg_score:.1f} / 100")
 
-    tab_overview, tab_queue, tab_customer, tab_quality = st.tabs(
-        ["Portfolio Overview", "Action Queue", "Customer Drill-Down", "Data Quality & Reconciliation"]
+    tab_overview, tab_queue, tab_customer, tab_quality, tab_real = st.tabs(
+        ["Portfolio Overview", "Action Queue", "Customer Drill-Down", "Data Quality & Reconciliation", "Real data"]
     )
 
     with tab_overview:
@@ -334,6 +335,9 @@ def main() -> None:
             st.dataframe(rec_df, use_container_width=True)
         else:
             st.info("Run `python src/run_analysis.py` to generate reconciliation results.")
+
+    with tab_real:
+        render_real_data()
 
 
 if __name__ == "__main__":

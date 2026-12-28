@@ -100,6 +100,28 @@ def main():
     (ROOT / "models" / "results.txt").write_text(report + "\n")
     print(report)
 
+    # Small files for the dashboard, so it runs without the full dataset
+    out = ROOT / "dashboard_data"
+    out.mkdir(exist_ok=True)
+    res.to_csv(out / "comparison.csv", index=False)
+    imp_all = pd.Series(imp.importances_mean, index=FEATURES).sort_values(ascending=False)
+    imp_all.head(8).rename_axis("feature").reset_index(name="importance").to_csv(
+        out / "importance.csv", index=False)
+    ranked = test.assign(score=scores[best]).sort_values(
+        ["score", "account_id"], ascending=[False, True]).head(20)
+    ranked[["account_id", "score", "last_balance", "avg_balance_6m", "balance_trend",
+            "churned"]].to_csv(out / "top_accounts.csv", index=False)
+    ids = ", ".join(str(int(i)) for i in ranked.account_id)
+    con.execute(f"""
+        select account_id, strftime(date_trunc('month', trans_date), '%Y-%m') as month,
+               round(avg(balance), 2) as avg_balance
+        from stg_trans
+        where account_id in ({ids})
+          and trans_date > date '1998-06-30' - interval 6 month
+          and trans_date <= date '1998-06-30'
+        group by all order by all""").df().to_csv(out / "balance_trend.csv", index=False)
+    (out / "model.txt").write_text(best)
+
 
 if __name__ == "__main__":
     main()
