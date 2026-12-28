@@ -1,0 +1,4 @@
+berka:
+  target: dev
+  outputs:
+    dev: {type: duckdb, path: "{{ env_var('BERKA_DB', '../berka.duckdb') }}"}
