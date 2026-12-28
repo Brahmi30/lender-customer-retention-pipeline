@@ -1,0 +1,13 @@
+check_name,source_value,mart_value,diff,tolerance,status
+account_count_raw_vs_fct,5185.0,5185.0,0.0,0.0,PASS
+customer_count_raw_vs_mart,2000.0,2000.0,0.0,0.0,PASS
+mart_duplicate_customer_ids,0.0,0.0,0.0,0.0,PASS
+recent_90d_failed_loan_pmts_raw_vs_mart,121.0,121.0,0.0,0.0,PASS
+recent_90d_fee_count_raw_vs_mart,2487.0,2487.0,0.0,0.0,PASS
+recent_90d_txn_count_raw_vs_mart,46178.0,46178.0,0.0,0.0,PASS
+total_balance_dim_vs_mart,136360882.9,136360882.9,0.0,0.05,PASS
+total_balance_raw_vs_dim,136360882.9,136360882.9,0.0,0.05,PASS
+total_fees_12m_raw_vs_fct,129809.93,129809.93,0.0,0.05,PASS
+total_fees_12m_raw_vs_mart,129809.93,129809.93,0.0,0.05,PASS
+txn_count_raw_vs_stg,202294.0,202294.0,0.0,0.0,PASS
+unique_customer_ids_raw_source_vs_cleaned,2000.0,2000.0,0.0,0.0,PASS
