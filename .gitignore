@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated data & warehouse artifacts (reproducible via pipeline)
+data/raw/*.csv
+data/raw/*.json
+data/cleaned/*.csv
+data/cleaned/*.json
+data/cleaned/*.log
+warehouse/*.duckdb
+warehouse/*.duckdb.wal
+outputs/*.csv
+outputs/*.json
+
+# dbt generated artifacts
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+dbt_project/.user.yml
+
+# Airflow runtime artifacts
+airflow_home/
+*.db
+*.pid
+logs/
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local env files
+.env

@@ -1,0 +1,7 @@
+lender_retention:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('RETENTION_DUCKDB_PATH', '../warehouse/retention.duckdb') }}"
+      threads: 4

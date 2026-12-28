@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: int_customer_monthly_activity
+    description: "Complete customer-by-month spine with rolling 3-month activity, lag, and cumulative fees."
+    columns:
+      - name: customer_month_sk
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: txn_month
+        tests:
+          - not_null

@@ -1,0 +1,83 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Staged customers with tenure calculation and standardized bands."
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: region
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Northeast', 'Midwest', 'South', 'West', 'Unknown']
+      - name: preferred_channel
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Mobile App', 'Online', 'Branch', 'Call Center', 'Unknown']
+
+  - name: stg_accounts
+    description: "Staged accounts with product families, credit utilization, and refi candidate flags."
+    columns:
+      - name: account_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: product_family
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Deposit', 'Term Loan', 'Revolving Credit', 'Other']
+      - name: current_balance
+        tests:
+          - not_null
+
+  - name: stg_transactions
+    description: "Staged transactions with non-overlapping 90d period flags and risk event indicators."
+    columns:
+      - name: transaction_id
+        tests:
+          - unique
+          - not_null
+      - name: account_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_accounts')
+                field: account_id
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+      - name: amount
+        tests:
+          - not_null
+      - name: direction
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['INFLOW', 'OUTFLOW', 'FEE']
+      - name: status
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Posted', 'Reversed', 'Failed']

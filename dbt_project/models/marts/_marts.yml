@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Customer dimension enriched with account portfolio balances and loan attributes."
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: total_accounts
+        tests:
+          - not_null
+      - name: total_relationship_balance
+        tests:
+          - not_null
+
+  - name: fct_account_activity
+    description: "Account-level activity fact with 12m/90d metrics and balance percentile rank."
+    columns:
+      - name: account_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: current_balance
+        tests:
+          - not_null
+
+  - name: mart_customer_churn_risk
+    description: "Final retention analytics mart scoring churn risk, driver, balance at risk, and action."
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: churn_risk_score
+        tests:
+          - not_null
+      - name: risk_segment
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Critical', 'High', 'Medium', 'Low']
+      - name: primary_risk_driver
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 'Low Risk / Healthy'
+                  - 'Payment Stress'
+                  - 'Fee Friction'
+                  - 'Quiet Disengagement'
+                  - 'Rate / Refinance Risk'
+      - name: estimated_balance_at_risk
+        tests:
+          - not_null
+      - name: recommended_action
+        tests:
+          - not_null

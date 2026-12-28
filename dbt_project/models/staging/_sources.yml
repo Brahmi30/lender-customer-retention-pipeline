@@ -1,0 +1,49 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Cleaned banking tables loaded into DuckDB from pandas cleaning pipeline."
+    tables:
+      - name: customers
+        description: "Deduplicated, standardized synthetic bank customers."
+        columns:
+          - name: customer_id
+            tests:
+              - unique
+              - not_null
+      - name: accounts
+        description: "Deduplicated synthetic deposit, card, and loan accounts."
+        columns:
+          - name: account_id
+            tests:
+              - unique
+              - not_null
+          - name: customer_id
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('raw', 'customers')
+                    field: customer_id
+      - name: transactions
+        description: "Deduplicated, validated 12-month synthetic account transactions."
+        columns:
+          - name: transaction_id
+            tests:
+              - unique
+              - not_null
+          - name: account_id
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('raw', 'accounts')
+                    field: account_id
+          - name: customer_id
+            tests:
+              - not_null
+              - relationships:
+                  arguments:
+                    to: source('raw', 'customers')
+                    field: customer_id
