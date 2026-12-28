@@ -50,3 +50,5 @@ real_data/dbt/logs/
 real_data/dbt/.user.yml
 real_data/logs/
 *.duckdb
+
+data/raw_berka/
